@@ -488,6 +488,39 @@
           </div>
         </div>
       </div>
+
+      <div class="project-item">
+        <div class="project-layout">
+          <div class="project-text">
+            <div class="project-title">
+              CacheRoute: Flexible KV Cache Reuse for Knowledge-Intensive LLM Serving
+            </div>
+
+            <div class="meta">
+              CacheRoute is a lightweight LLM scheduling framework built on vLLM and LMCache.
+              It enables flexible KV cache reuse across LLM systems for knowledge-intensive
+              services, where repeated external knowledge can be reused instead of being
+              recomputed as long prompts.
+
+              <br><br>
+
+              The system introduces:
+              <ul>
+                <li>Knowledge-oriented task routing across LLM systems</li>
+                <li>KDN-based KVCache block storage and reuse</li>
+                <li>Dynamic selection between text-based and KVCache-based knowledge injection</li>
+                <li>vLLM and LMCache integration for practical LLM serving</li>
+              </ul>
+
+              <a href="https://github.com/BJTU-ANT/CacheRoute" target="_blank">[GitHub]</a>
+            </div>
+          </div>
+
+          <div class="project-gallery">
+            <img src="images/cacheroute/cacheroute_design.png" alt="CacheRoute system design">
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="contact">
