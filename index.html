@@ -6,384 +6,30 @@
   <title>Heyao Zhang | Academic Homepage</title>
   <link rel="icon" type="image/png" href="images/rick.png">
 
-  <style>
-    * {
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      line-height: 1.7;
-      color: #1f2937;
-      background:
-        radial-gradient(circle at top left, rgba(31,78,121,0.10), transparent 32%),
-        linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
-    }
-
-    header {
-      position: relative;
-      overflow: hidden;
-      color: white;
-      padding: 70px 20px 60px;
-      background:
-        radial-gradient(circle at 82% 35%, rgba(59,130,246,0.24), transparent 32%),
-        linear-gradient(135deg, #102a43, #1f4e79);
-    }
-
-    header::before {
-      content: "";
-      position: absolute;
-      right: 70px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 360px;
-      height: 360px;
-
-      background: url("images/bjtu_logo.png") no-repeat center;
-      background-size: contain;
-
-      opacity: 0.14;
-
-      filter: grayscale(1) brightness(2.8);
-
-      mix-blend-mode: screen;
-
-      pointer-events: none;
-    }
-
-    header::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-
-      background:
-        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px),
-        linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.06) 45%, transparent 70%);
-
-      background-size: 34px 34px, 34px 34px, auto;
-
-      pointer-events: none;
-    }
-
-    .hero {
-      position: relative;
-      z-index: 2;
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 36px;
-    }
-
-    .hero-main {
-      display: flex;
-      align-items: center;
-      gap: 36px;
-      flex: 1;
-    }
-
-    .avatar {
-      width: 170px;
-      height: 170px;
-      border-radius: 50%;
-
-      border: 5px solid rgba(255,255,255,0.95);
-
-      object-fit: cover;
-      object-position: 50% 25%;
-
-      background: white;
-
-      box-shadow:
-        0 0 0 10px rgba(255,255,255,0.05),
-        0 18px 42px rgba(0,0,0,0.30);
-
-      transition: 0.35s;
-    }
-
-    .avatar:hover {
-      transform: translateY(-4px) scale(1.02);
-    }
-
-    .hero-text h1 {
-      margin: 0;
-
-      font-size: 52px;
-
-      font-weight: 800;
-
-      letter-spacing: -1px;
-
-      line-height: 1.05;
-
-      background: linear-gradient(180deg, #ffffff, #dbeafe);
-
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-text p {
-      margin: 12px 0 0;
-      font-size: 18px;
-      color: #dbeafe;
-    }
-
-    .tagline {
-      margin-top: 18px;
-      font-size: 15px;
-      color: #e5e7eb;
-      max-width: 680px;
-    }
-
-    nav {
-      background: rgba(255,255,255,0.72);
-
-      backdrop-filter: blur(18px);
-
-      padding: 15px 20px;
-
-      text-align: center;
-
-      border-bottom: 1px solid rgba(229,231,235,0.7);
-
-      position: sticky;
-
-      top: 0;
-
-      z-index: 100;
-
-      box-shadow:
-        0 6px 20px rgba(15,23,42,0.05);
-    }
-
-    nav a {
-      margin: 0 16px;
-      color: #1f4e79;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
-    }
-
-    nav a:hover {
-      color: #0f172a;
-      border-bottom: 2px solid #1f4e79;
-      padding-bottom: 4px;
-    }
-
-    main {
-      max-width: 1000px;
-      margin: 36px auto;
-      padding: 0 20px;
-    }
-
-    section {
-      position: relative;
-
-      background: rgba(255,255,255,0.82);
-
-      margin-bottom: 30px;
-
-      padding: 36px;
-
-      border-radius: 24px;
-
-      border: 1px solid rgba(226,232,240,0.75);
-
-      box-shadow:
-        0 18px 42px rgba(15,23,42,0.07);
-
-      backdrop-filter: blur(12px);
-
-      overflow: hidden;
-    }
-
-    section::before {
-      content: "";
-
-      position: absolute;
-
-      left: 0;
-      top: 0;
-
-      width: 100%;
-      height: 4px;
-
-      background: linear-gradient(90deg, #1f4e79, #60a5fa);
-    }
-
-    h2 {
-      margin-top: 0;
-      color: #102a43;
-      font-size: 24px;
-      border-bottom: 2px solid #e5edf5;
-      padding-bottom: 10px;
-    }
-
-    ul {
-      padding-left: 22px;
-    }
-
-    li {
-      margin-bottom: 12px;
-    }
-
-    .pub-item, .project-item {
-      padding: 24px;
-      background:
-        linear-gradient(135deg, #ffffff 0%, #f7fbff 100%);
-      border-left: 5px solid #1f4e79;
-      border-radius: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
-    }
-
-    .pub-title {
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .project-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: #0f172a;
-      margin-bottom: 10px;
-    }
-
-    .meta {
-      color: #64748b;
-      font-size: 14px;
-      margin-top: 4px;
-    }
-
-    .tag {
-      display: inline-block;
-
-      padding: 4px 10px;
-
-      margin-right: 8px;
-      margin-top: 8px;
-
-      border-radius: 999px;
-
-      background: rgba(31,78,121,0.08);
-
-      color: #1f4e79;
-
-      font-size: 12px;
-
-      font-weight: 700;
-    }
-
-    .project-layout {
-      display: flex;
-      gap: 24px;
-      align-items: flex-start;
-    }
-
-    .project-text {
-      flex: 1.2;
-    }
-
-    .project-gallery {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .project-gallery img {
-      width: 100%;
-
-      border-radius: 16px;
-
-      border: 1px solid rgba(219,228,238,0.8);
-
-      background: white;
-
-      box-shadow:
-        0 12px 28px rgba(15,23,42,0.12);
-
-      transition: 0.35s;
-
-      overflow: hidden;
-    }
-
-    .project-gallery img:hover {
-      transform: translateY(-3px) scale(1.015);
-
-      box-shadow:
-        0 18px 36px rgba(15,23,42,0.18);
-    }
-
-    .project-gallery img:hover {
-      transform: scale(1.02);
-    }
-
-    .btn {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: #1f4e79;
-      color: white;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .btn:hover {
-      background: #14395c;
-    }
-
-    a {
-      color: #1f4e79;
-    }
-
-    footer {
-      text-align: center;
-      padding: 32px 20px;
-      color: #64748b;
-      font-size: 14px;
-    }
-
-    @media (max-width: 900px) {
-      .hero {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .hero-main {
-        flex-direction: column;
-      }
-
-      .project-layout {
-        flex-direction: column;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .hero-text h1 {
-        font-size: 34px;
-      }
-
-      nav a {
-        display: inline-block;
-        margin: 6px 10px;
-      }
-    }
-  </style>
+  <meta name="theme-color" content="#080f1c" />
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('heyao-theme');
+      document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
+    } catch (_) { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+  <link rel="stylesheet" href="assets/site.css" />
+  <script src="assets/site.js" defer></script>
 </head>
 
 <body>
-  <header>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="top">
+    <canvas id="network-canvas" aria-hidden="true"></canvas>
+    <div class="hero-topline"><span>HEYAO ZHANG / PERSONAL WEBSITE</span><span>NETWORKS &amp; SYSTEMS</span></div>
     <div class="hero">
       <div class="hero-main">
-        <img class="avatar" src="images/HeyaoZhang-sailing.webp" alt="Heyao Zhang">
+        <div class="portrait">
+          <img class="avatar" src="images/HeyaoZhang-sailing.webp" alt="Heyao Zhang" width="208" height="208" fetchpriority="high">
+        </div>
 
         <div class="hero-text">
+          <div class="eyebrow">NETWORKING · COMPUTING · ARTIFICIAL INTELLIGENCE</div>
           <h1>Heyao Zhang</h1>
           <p>
             Beijing Jiaotong University
@@ -395,24 +41,36 @@
             My research focuses on computing-aware networking, network for AI, AI for network,
             network addressing and forwarding mechanisms, and programmable data planes.
           </div>
+          <div class="hero-actions">
+            <a href="#publications">Explore my work <span aria-hidden="true">↗</span></a>
+            <a href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
-
-
+      <p class="network-hint">MOVE YOUR CURSOR TO EXPLORE THE NETWORK</p>
     </div>
   </header>
 
-  <nav>
+  <nav aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top" aria-label="Back to top">HZ<span>.</span></a>
+      <div class="nav-links">
     <a href="#about">About</a>
     <a href="#research">Research</a>
     <a href="#publications">Publications</a>
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Switch to light theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7Z"/></svg>
+      </button>
+    </div>
   </nav>
 
-  <main>
+  <main id="main">
     <section id="about">
-      <h2>About</h2>
+      <h2 data-number="01">About</h2>
       <p>
         I am a Ph.D. student at the National Engineering Research Center of Advanced Network Technologies,
         Beijing Jiaotong University, advised by Prof. Hongke Zhang and Prof. Shuai Gao. My research focuses on computing-aware networking, networks for AI,
@@ -426,7 +84,7 @@
     </section>
 
     <section id="research">
-      <h2>Research Interests</h2>
+      <h2 data-number="02">Research Interests</h2>
       <ul>
         <li>Computing-aware Networking and Service-oriented Communication</li>
         <li>Network-layer Addressing and Forwarding Mechanism</li>
@@ -437,7 +95,7 @@
     </section>
 
     <section id="publications">
-      <h2>Selected Publications and Manuscripts</h2>
+      <h2 data-number="03">Selected Publications and Manuscripts</h2>
 
       <div class="pub-item">
         <div class="pub-title">
@@ -467,7 +125,7 @@
           <div class="tag">Service-oriented Communication</div>
           <div class="tag">Open-source</div>
           &nbsp;&nbsp;
-          <a href="papers/srvcast.pdf" target="_blank">[PDF]</a>
+          <a href="papers/srvcast.pdf" target="_blank" rel="noopener noreferrer">[PDF]</a>
         </div>
       </div>
 
@@ -486,7 +144,7 @@
     </section>
 
     <section id="projects">
-      <h2>Projects</h2>
+      <h2 data-number="04">Projects</h2>
 
       <div class="project-item">
         <div class="project-layout">
@@ -510,7 +168,7 @@
                 <li>P4-based programmable data-plane implementation</li>
               </ul>
 
-              <a href="https://github.com/zhy1658858023/Srvcast" target="_blank">[GitHub]</a>
+              <a href="https://github.com/zhy1658858023/Srvcast" target="_blank" rel="noopener noreferrer">[GitHub]</a>
             </div>
           </div>
 
@@ -543,7 +201,7 @@
                 <li>vLLM and LMCache integration for practical LLM serving</li>
               </ul>
 
-              <a href="https://github.com/BJTU-ANT/CacheRoute" target="_blank">[GitHub]</a>
+              <a href="https://github.com/BJTU-ANT/CacheRoute" target="_blank" rel="noopener noreferrer">[GitHub]</a>
             </div>
           </div>
 
@@ -555,16 +213,16 @@
     </section>
 
     <section id="contact">
-      <h2>Contact</h2>
+      <h2 data-number="05">Contact</h2>
       <p>
         📧 Email 23111018@bjtu.edu.cn, 1658858023@qq.com</p>
       <p>
         💻 GitHub
-        <a class="btn" href="https://github.com/zhy1658858023" target="_blank">GitHub</a>
+        <a class="btn" href="https://github.com/zhy1658858023" target="_blank" rel="noopener noreferrer">GitHub</a>
       </p>
       <p>
         🎓 Google Scholar
-        <a href="https://scholar.google.com/citations?user=jGyx8TMAAAAJ&hl=zh-CN" target="_blank">
+        <a href="https://scholar.google.com/citations?user=jGyx8TMAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">
           Heyao Zhang Scholar Profile
         </a>
       </p>
@@ -572,7 +230,14 @@
   </main>
 
   <footer>
-    © 2026 Heyao Zhang. All rights reserved.
+    <span>© 2026 Heyao Zhang. All rights reserved.</span>
+    <a href="#top">Back to top ↑</a>
   </footer>
+  <dialog class="image-dialog" aria-label="Project image preview">
+    <button class="dialog-close" type="button" aria-label="Close image preview">×</button>
+    <img alt="" />
+    <p></p>
+  </dialog>
 </body>
 </html>
+
