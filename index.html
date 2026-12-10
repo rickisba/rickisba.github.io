@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Heyao Zhang | Academic Homepage</title>
   <link rel="icon" type="image/png" href="images/rick.png">
 
-  <meta name="theme-color" content="#080f1c" />
+  <meta name="theme-color" content="#f0f9fc" />
   <script>
     try {
-      const savedTheme = localStorage.getItem('heyao-theme');
-      document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
-    } catch (_) { document.documentElement.dataset.theme = 'dark'; }
+      const savedTheme = localStorage.getItem('heyao-theme-v2');
+      document.documentElement.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
+    } catch (_) { document.documentElement.dataset.theme = 'light'; }
   </script>
-  <link rel="stylesheet" href="assets/site.css" />
-  <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=20261210-fresh" />
+  <script src="assets/site.js?v=20261210-fresh" defer></script>
 </head>
 
 <body>

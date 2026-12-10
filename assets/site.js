@@ -3,11 +3,15 @@
   const root = document.documentElement;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const toggle = document.querySelector('.theme-toggle');
-  const syncThemeLabel = () => toggle.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+  const syncThemeLabel = () => {
+    const light = root.dataset.theme !== 'dark';
+    toggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    document.querySelector('meta[name="theme-color"]').content = light ? '#f0f9fc' : '#193044';
+  };
   syncThemeLabel();
   toggle.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-    try { localStorage.setItem('heyao-theme', root.dataset.theme); } catch (_) { /* Storage can be disabled. */ }
+    try { localStorage.setItem('heyao-theme-v2', root.dataset.theme); } catch (_) { /* Storage can be disabled. */ }
     syncThemeLabel();
   });
 
@@ -114,6 +118,10 @@
   };
   const draw = now => {
     ctx.clearRect(0, 0, width, height);
+    const light = root.dataset.theme !== 'dark';
+    const colors = light
+      ? { hot: 'rgba(20,125,151,.60)', edge: 'rgba(56,123,150,.20)', packet: 'rgba(16,130,153,.8)', glow: 'rgba(30,147,165,.35)', pulse: '#197f98', nearest: '#136d87', hub: '#258da1', node: '#6a9cad', ring: 'rgba(20,125,151,.20)' }
+      : { hot: 'rgba(148,221,229,.65)', edge: 'rgba(119,183,204,.22)', packet: 'rgba(173,236,236,.85)', glow: 'rgba(148,221,229,.5)', pulse: '#e2ffff', nearest: '#ccffff', hub: '#94dde5', node: '#83afc1', ring: 'rgba(148,221,229,.23)' };
     const time = motion.matches ? 0 : now * .00015;
     const positions = nodes.map(n => ({ x: n.x + Math.sin(time + n.phase) * 7, y: n.y + Math.cos(time * .7 + n.phase) * 9 }));
     let nearest = -1, nearestDistance = 130;
@@ -133,13 +141,13 @@
     edges.forEach(([a, b], i) => {
       const hot = a === nearest || b === nearest;
       ctx.beginPath(); ctx.moveTo(positions[a].x, positions[a].y); ctx.lineTo(positions[b].x, positions[b].y);
-      ctx.strokeStyle = hot ? 'rgba(101,228,220,.65)' : 'rgba(88,163,193,.18)';
+      ctx.strokeStyle = hot ? colors.hot : colors.edge;
       ctx.lineWidth = hot ? 1.3 : .7; ctx.stroke();
       if (!motion.matches && i % 9 === 0) {
         const t = ((now * .00012 + i * .137) % 1);
         const x = positions[a].x + (positions[b].x - positions[a].x) * t;
         const y = positions[a].y + (positions[b].y - positions[a].y) * t;
-        ctx.beginPath(); ctx.arc(x, y, 1.7, 0, Math.PI * 2); ctx.fillStyle = 'rgba(139,243,232,.85)'; ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y, 1.7, 0, Math.PI * 2); ctx.fillStyle = colors.packet; ctx.fill();
       }
     });
     pulses = pulses.filter(p => now < p.start + p.duration);
@@ -148,14 +156,14 @@
       const t = (now - p.start) / p.duration, a = positions[p.a], b = positions[p.b];
       const x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
       const glow = ctx.createRadialGradient(x, y, 0, x, y, 16);
-      glow.addColorStop(0, 'rgba(101,228,220,.65)'); glow.addColorStop(1, 'rgba(101,228,220,0)');
+      glow.addColorStop(0, colors.glow); glow.addColorStop(1, 'rgba(101,228,220,0)');
       ctx.fillStyle = glow; ctx.fillRect(x - 16, y - 16, 32, 32);
-      ctx.beginPath(); ctx.arc(x, y, 2.7, 0, Math.PI * 2); ctx.fillStyle = '#d0fff7'; ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, 2.7, 0, Math.PI * 2); ctx.fillStyle = colors.pulse; ctx.fill();
     });
     positions.forEach((n, i) => {
       ctx.beginPath(); ctx.arc(n.x, n.y, nodes[i].r + (i === nearest ? 1.7 : 0), 0, Math.PI * 2);
-      ctx.fillStyle = i === nearest ? '#b7fff3' : (i % 7 === 0 ? '#65e4dc' : '#6295b3'); ctx.fill();
-      if (i % 7 === 0) { ctx.beginPath(); ctx.arc(n.x, n.y, 9, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(101,228,220,.22)'; ctx.lineWidth = .8; ctx.stroke(); }
+      ctx.fillStyle = i === nearest ? colors.nearest : (i % 7 === 0 ? colors.hub : colors.node); ctx.fill();
+      if (i % 7 === 0) { ctx.beginPath(); ctx.arc(n.x, n.y, 9, 0, Math.PI * 2); ctx.strokeStyle = colors.ring; ctx.lineWidth = .8; ctx.stroke(); }
     });
   };
   const animate = now => {
@@ -181,5 +189,6 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(entries => { visible = entries[0].isIntersecting; resume(); }).observe(header);
   document.addEventListener('visibilitychange', resume);
   motion.addEventListener('change', resume);
+  new MutationObserver(() => draw(performance.now())).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   setup(); resume();
 })();
