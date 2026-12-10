@@ -16,7 +16,8 @@
   let scrollQueued = false;
   const updateNavigation = () => {
     let active = sections[0];
-    for (const section of sections) if (section.getBoundingClientRect().top <= 150) active = section;
+    const activationLine = Math.max(150, Math.min(240, window.innerHeight * .25));
+    for (const section of sections) if (section.getBoundingClientRect().top <= activationLine) active = section;
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) active = sections[sections.length - 1];
     for (const link of navLinks) {
       if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
@@ -68,7 +69,10 @@
     const bounds = dialog.getBoundingClientRect();
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
-  dialog.addEventListener('close', () => { document.body.style.overflow = scrollBeforeDialog; });
+  dialog.addEventListener('close', () => {
+    document.body.style.overflow = scrollBeforeDialog;
+    requestAnimationFrame(updateNavigation);
+  });
 
   const canvas = document.querySelector('#network-canvas');
   const ctx = canvas.getContext('2d');
